@@ -1,0 +1,31 @@
+services:
+  object-api:
+    build: .
+    command: ["node", "--no-warnings", "src/server.js"]
+    ports:
+      - "8800:8800"
+    environment:
+      PORT: 8800
+      DATABASE_PATH: /app/data/objects.db
+      STORAGE_ROOT: /app/data
+      ADMIN_TOKEN: change-me-in-production
+      TENANT_QUOTA_BYTES: 104857600
+    volumes:
+      - object_data:/app/data
+    restart: unless-stopped
+
+  gc-worker:
+    build: .
+    command: ["node", "--no-warnings", "src/gc-worker-process.js"]
+    environment:
+      DATABASE_PATH: /app/data/objects.db
+      STORAGE_ROOT: /app/data
+      WORKER_ID: gc-worker-1
+    volumes:
+      - object_data:/app/data
+    depends_on:
+      - object-api
+    restart: unless-stopped
+
+volumes:
+  object_data:

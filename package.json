@@ -1,0 +1,17 @@
+{
+  "name": "multitenant-object-storage",
+  "version": "1.0.0",
+  "private": true,
+  "description": "支持多租户、内容寻址去重、分片上传、预签名下载和异步回收的对象存储服务。",
+  "type": "commonjs",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --no-warnings src/server.js",
+    "worker": "node --no-warnings src/gc-worker-process.js",
+    "test": "node --no-warnings --test test/*.test.js",
+    "test:load": "node --no-warnings test/load.js"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
